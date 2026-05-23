@@ -1,0 +1,179 @@
+/* ========================================================
+   INDEX.CSS - GLOBAL BASE & UTILITIES (CLEAN & SAFE)
+=========================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap');
+
+:root {
+  /* 🌌 Base Theme Colors */
+  --bg-1: #0f172a;
+  --bg-2: #312e81;
+  --bg-3: #be185d;
+  --text: #f8fafc;
+  --muted: rgba(248, 250, 252, 0.7);
+  --card: rgba(15, 23, 42, 0.75);
+  --border: rgba(255, 255, 255, 0.12);
+  --shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+
+  /* 🔘 GLOBAL BUTTON DEFAULTS (Ab yeh variables component file se override ho sakenge) */
+  --btn-bg-start: #0077ff;
+  --btn-bg-end: #00d2ff;
+  --btn-hover-start: #0055ff;
+  --btn-hover-end: #00ffcc;
+  --btn-glow: rgba(0, 119, 255, 0.35);
+  --btn-text: #ffffff;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Inter", sans-serif;
+  color: var(--text);
+  background: linear-gradient(135deg, var(--bg-1), var(--bg-2), var(--bg-3));
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Atmospheric Glow Background */
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+}
+body::before {
+  background: radial-gradient(circle at 20% 20%, rgba(0, 119, 255, 0.2), transparent 30%),
+              radial-gradient(circle at 80% 70%, rgba(59, 130, 246, 0.15), transparent 30%);
+}
+body::after {
+  background: radial-gradient(circle at 50% 10%, rgba(0, 210, 255, 0.1), transparent 35%);
+}
+
+/* Reusable Containers */
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: auto;
+  padding: 24px;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(20px);
+  padding: 24px;
+  transition: 0.3s ease;
+}
+.card:hover {
+  transform: translateY(-4px);
+}
+
+/* Global Inputs Base */
+input, textarea, select {
+  width: 100%;
+  padding: 14px 16px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text);
+  outline: none;
+  transition: 0.25s ease;
+  font-size: 0.95rem;
+}
+input::placeholder, textarea::placeholder {
+  color: var(--muted);
+}
+input:focus, textarea:focus, select:focus {
+  border-color: rgba(0, 210, 255, 0.7);
+  box-shadow: 0 0 0 5px rgba(0, 119, 255, 0.15);
+}
+
+/* Chrome Autofill Yellow Bug Fix globally injected */
+input:-webkit-autofill,
+input:-webkit-autofill:hover, 
+input:-webkit-autofill:focus {
+  -webkit-text-fill-color: var(--text) !important;
+  -webkit-box-shadow: 0 0 0px 1000px #0f172a inset !important;
+  box-shadow: 0 0 0px 1000px #0f172a inset !important;
+  transition: background-color 5000s ease-in-out 0s;
+  border: 1px solid rgba(0, 210, 255, 0.4) !important;
+}
+
+/* Global Navbar */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 24px;
+  background: rgba(15, 23, 42, 0.6);
+  backdrop-filter: blur(18px);
+  border-bottom: 1px solid var(--border);
+}
+.navbar a {
+  margin: 0 10px;
+  color: var(--text);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* Global Grid System */
+.grid { display: grid; gap: 20px; }
+.grid-2 { grid-template-columns: repeat(2, 1fr); }
+.grid-3 { grid-template-columns: repeat(3, 1fr); }
+
+/* Layout Media Queries */
+@media (max-width: 992px) {
+  .grid-3 { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 768px) {
+  .grid-2, .grid-3 { grid-template-columns: 1fr; }
+  .container { padding: 16px; }
+}
+
+/* ========================================================
+   GLOBAL BUTTON BASE STRUCT (NO RIGID COLORS HERE)
+=========================================================== */
+button {
+  padding: 14px 18px;
+  border-radius: 14px;
+  border: none;
+  cursor: pointer;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  transition: all 0.25s ease;
+  
+  /* Link with CSS Variables instead of hardcoded hex values */
+  color: var(--btn-text) !important;
+  background: linear-gradient(135deg, var(--btn-bg-start), var(--btn-bg-end)) !important;
+  box-shadow: 0 10px 30px var(--btn-glow) !important;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  background: linear-gradient(135deg, var(--btn-hover-start), var(--btn-hover-end)) !important;
+  box-shadow: 0 14px 40px var(--btn-glow) !important;
+  filter: brightness(1.1);
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none !important;
+}
+
+@media (max-width: 480px) {
+  button { width: 100%; }
+}

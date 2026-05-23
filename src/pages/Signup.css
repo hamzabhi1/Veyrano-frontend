@@ -1,0 +1,260 @@
+/* ========================================================
+   VEYRANO NEXT-GEN LUXURY THEME
+   🎨 THEME: NORDIC CYBERPUNK (FIXED AUTOFILL + CHROME YELLOW BUG)
+=========================================================== */
+
+:root {
+  /* 🌌 Premium Deep Obsidian Slate Base */
+  --bg-0: #060913;
+  --bg-1: #0d1527;
+  --bg-2: #091a2e;
+
+  /* ✨ Electric Mint + Icy Cyan Accents (High-end Tech Luxury) */
+  --accent: #00ffcc;
+  --accent-cyan: #00d2ff;
+  --accent-soft: rgba(0, 255, 204, 0.8);
+
+  /* 🪟 Frosted Icy Glass Morphism */
+  --card-bg: rgba(255, 255, 255, 0.03); 
+  --card-border: rgba(255, 255, 255, 0.09); 
+
+  /* ✍️ Crispy High-Contrast Text */
+  --text-primary: #f0f5ff;
+  --text-secondary: rgba(210, 225, 255, 0.65);
+
+  /* ⬜ Inputs */
+  --input-bg: rgba(255, 255, 255, 0.03);
+  --input-border: rgba(255, 255, 255, 0.08);
+
+  /* 🔘 Buttons (Bright Radiant Teal Gradient) */
+  --button: linear-gradient(135deg, #00ffcc, #00a3ff);
+  --button-hover: linear-gradient(135deg, #00d2ff, #0055ff); /* Vivid Cyber Blue Gradient */
+
+  /* 🌫 Deep Ambient Shadow */
+  --shadow: 0 40px 100px rgba(0, 3, 10, 0.8);
+  
+  /* 📐 Dynamic Layout tokens for perfect responsiveness */
+  --card-padding: 50px 44px;
+}
+
+/* ========================================================
+   AUTH CARD CONTAINER (THE DIRECT GLASS PLATE)
+=========================================================== */
+
+.signup-form {
+  width: min(480px, 100%);
+  border-radius: 24px;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  box-shadow: var(--shadow);
+  
+  /* Frosted Glass Core Engine */
+  backdrop-filter: blur(30px);
+  -webkit-backdrop-filter: blur(30px);
+  
+  padding: var(--card-padding);
+  position: relative;
+  isolation: isolate;
+}
+
+/* Aurora rear-glow backlighting element */
+.signup-form::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: 25px;
+  background: linear-gradient(
+    135deg,
+    rgba(0, 255, 204, 0.25),
+    rgba(0, 163, 255, 0.15),
+    transparent 60%
+  );
+  filter: blur(12px);
+  opacity: 0.6;
+  z-index: -1;
+}
+
+/* ========================================================
+   TYPOGRAPHY BLOCK
+=========================================================== */
+
+.form-header-block {
+  margin-bottom: 28px;
+}
+
+.form-header-block h2 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  margin-bottom: 8px;
+  text-align: center;
+  background: linear-gradient(180deg, #ffffff 30%, #b0c4de 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.form-header-block .subtitle {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  text-align: center;
+}
+
+/* ========================================================
+   RESPONSIVE INPUT LAYOUT
+=========================================================== */
+
+.form-group {
+  margin-bottom: 18px;
+  width: 100%;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 16px 18px;
+  border-radius: 12px;
+  border: 1px solid var(--input-border) !important; /* Force overrides */
+  background: var(--input-bg);
+  color: var(--text-primary);
+  font-size: 1rem;
+  font-family: inherit;
+  outline: none;
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.form-group input::placeholder {
+  color: rgba(240, 245, 255, 0.25);
+}
+
+/* High-tech glow on input focus */
+.form-group input:focus {
+  border-color: rgba(0, 255, 204, 0.6) !important;
+  background: rgba(255, 255, 255, 0.06);
+  box-shadow: 
+    0 0 0 4px rgba(0, 255, 204, 0.12),
+    inset 0 1px 2px rgba(255, 255, 255, 0.02);
+  transform: translateY(-2px);
+}
+
+/* ❌ THE YELLOW BUG KILLER: Completely overrides browser autofill injection */
+.form-group input:-webkit-autofill,
+.form-group input:-webkit-autofill:hover, 
+.form-group input:-webkit-autofill:focus,
+.form-group input:-internal-autofill-selected {
+  -webkit-text-fill-color: var(--text-primary) !important;
+  /* Replaces the ugly yellow background with our luxurious dark glass theme shade */
+  -webkit-box-shadow: 0 0 0px 1000px #0b1120 inset !important;
+  box-shadow: 0 0 0px 1000px #0b1120 inset !important;
+  transition: background-color 5000s ease-in-out 0s;
+  /* Forces the border to stay custom cyan-mint instead of ugly yellow/blue */
+  border: 1px solid rgba(0, 255, 204, 0.4) !important;
+}
+
+/* ========================================================
+   HIGH-END CTA ACTION BUTTON (BLUE & MINT HOVER EFFECT)
+=========================================================== */
+
+.submit-btn {
+  width: 100%;
+  margin-top: 10px;
+  padding: 16px;
+  border: none;
+  border-radius: 12px;
+  font-weight: 700;
+  font-family: inherit;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  
+  /* Crisp deep contrast text over bright cyber teal initial state */
+  color: #040711; 
+  background: var(--button);
+  box-shadow: 0 12px 35px rgba(0, 255, 204, 0.25);
+  transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+/* 🌟 Hover state shifts to dynamic rich cyberpunk blue */
+.submit-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  background: var(--button-hover);
+  color: #ffffff; /* Bright white text pop for high luxury contrast */
+  /* Blue glow combined with secondary mint backlighting */
+  box-shadow: 
+    0 15px 45px rgba(0, 147, 255, 0.45),
+    0 0 20px rgba(0, 255, 204, 0.2);
+  filter: brightness(1.1);
+}
+
+.submit-btn:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.submit-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.btn-loading-state {
+  display: inline-block;
+  opacity: 0.8;
+}
+
+/* ========================================================
+   FOOTER NAVIGATION
+=========================================================== */
+
+.form-footer {
+  margin-top: 24px;
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.luxury-link {
+  color: var(--accent-cyan);
+  font-weight: 600;
+  text-decoration: none;
+  position: relative;
+  transition: color 0.2s ease;
+}
+
+.luxury-link::after {
+  content: '';
+  position: absolute;
+  width: 100%;
+  transform: scaleX(0);
+  height: 1px;
+  bottom: -2px;
+  left: 0;
+  background-color: var(--accent);
+  transform-origin: bottom right;
+  transition: transform 0.25s ease-out;
+}
+
+.luxury-link:hover {
+  color: var(--accent);
+}
+
+.luxury-link:hover::after {
+  transform: scaleX(1);
+  transform-origin: bottom left;
+}
+
+/* ========================================================
+   RESPONSIVE LAYOUT OPTIMIZATION (MOBILE & TABLET)
+=========================================================== */
+
+@media (max-width: 600px) {
+  :root {
+    --card-padding: 36px 24px;
+  }
+
+  .signup-form {
+    border-radius: 20px;
+  }
+
+  .form-header-block h2 {
+    font-size: 2.1rem;
+  }
+}
